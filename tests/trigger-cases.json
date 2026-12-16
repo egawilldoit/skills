@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "skill": "t3-connect-environment-audit",
+    "direct": "Audit duplicate environments in T3 Connect and check their linked dates.",
+    "indirect": "Two T3 Connect entries have the same name; find the environment ID of each.",
+    "incomplete": "Which offline T3 Connect entry was linked last?",
+    "negative": "Review a pull request for frontend accessibility.",
+    "negative_expected": null,
+    "collision": "Find the Wi-Fi hardware address on this laptop.",
+    "collision_expected": null,
+    "edge": "The T3 Connect response has no linkedAt and both environments share a label."
+  }
+]

@@ -2,5 +2,10 @@
   "source_repository": "https://github.com/cursor/plugins",
   "source_commit": "12d587dfb20741cafc376c42c696c5f6e2a64487",
   "generated_by": "scripts/build_upstream_sources.py",
-  "sources": []
+  "sources": [
+    {
+      "skill": "t3-connect-environment-audit",
+      "mode": "original"
+    }
+  ]
 }
