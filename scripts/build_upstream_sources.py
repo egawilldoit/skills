@@ -33,7 +33,7 @@ COPIED: dict[str, str] = {}
 # new skill -> list of (upstream skill name, upstream path)
 ADAPTED: dict[str, list[tuple[str, str]]] = {}
 
-ORIGINAL: list[str] = []
+ORIGINAL: list[str] = ["t3-connect-environment-audit"]
 
 
 def entry(skill: str) -> dict:

@@ -2,10 +2,7 @@
 
 Source catalog for portable Agent Skills published as the `ega-skills` plugin.
 
-The active catalog is **empty**: zero skills under `skills/`. This repository is
-the clean source starting point. Skills are added here, validated here, and then
-packaged or consumed by the platform; removing the active skills did not delete
-history, licensing, or attribution.
+Skills are added and validated here before packaging. See the [catalog](#catalog).
 
 ## Purpose
 
@@ -13,7 +10,7 @@ The catalog is structured to hold self-contained skills for engineering work:
 understanding a codebase, designing a change, implementing it, reviewing it,
 verifying it, landing it, certifying a release, and reconciling what is actually
 deployed. It favors verification over assertion and explicit authority over
-improvisation. No skill is currently active.
+improvisation.
 
 ## Agent Plugins structure
 
@@ -27,7 +24,7 @@ skills/
 ├── plugin.json                        portable Agent Plugins manifest (1.0.0)
 ├── LICENSE                            this repository's MIT license
 ├── THIRD_PARTY_NOTICES.md             upstream attribution (retained)
-├── upstream-sources.json              provenance registry (sources: [])
+├── upstream-sources.json              provenance registry
 ├── references/
 │   ├── operating-contract.md          shared vocabulary for future skills
 │   ├── agent-plugin-schema-1.0.0.json vendored canonical schema (offline validation)
@@ -35,13 +32,13 @@ skills/
 ├── scripts/                           catalog tooling (see below)
 ├── requirements-ci.txt                exact-pinned CI dependency lock
 ├── tests/
-│   ├── trigger-cases.json             routing test cases ([] for an empty catalog)
+│   ├── trigger-cases.json             routing test cases
 │   └── test_*.py                      behavior tests for the deterministic helpers
 ├── .github/
 │   └── workflows/
 │       └── catalog-validation.yml     first-party CI
 └── skills/
-    └── .gitkeep                       keeps the auto-discovery directory tracked
+    └── t3-connect-environment-audit/  first-party skill
 ```
 
 Key packaging facts:
@@ -74,16 +71,13 @@ ORIGINAL   written for this catalog
 ```
 
 `upstream-sources.json` is the machine-readable provenance registry. It keeps
-the pinned `source_repository` and `source_commit`, and its `sources` array is
-empty because there are no active skills. `THIRD_PARTY_NOTICES.md` retains the
-upstream MIT license notices and the historical copied/adapted attribution;
-those notices are kept even while no upstream skill is active. Earlier
+the pinned `source_repository` and `source_commit`, and records provenance for active skills. `THIRD_PARTY_NOTICES.md` retains the
+upstream MIT license notices and the historical copied/adapted attribution. Earlier
 per-skill provenance records, skill contents, and generated metadata remain
 recoverable from Git history.
 
 `scripts/build_upstream_sources.py` regenerates `upstream-sources.json` from
-its mode tables. Those tables are empty for the empty catalog and are populated
-only when adding a sourced skill. `scripts/import_cursor_skills.py` uses the
+its mode tables. `scripts/import_cursor_skills.py` uses the
 same single pinned source commit (`12d587dfb20741cafc376c42c696c5f6e2a64487`)
 and refuses to import from a checkout at any other commit or origin. Updating
 the pin is a deliberate operation: change the pin, regenerate
@@ -107,8 +101,7 @@ the EGA importer.
 A skill that relies on those terms copies it into its own `references/` folder
 so it stays self-contained when packaged independently;
 `scripts/sync_operating_contract.py --check` fails on any drift between the
-canonical file and any skill-local copy, and CI enforces it. With no skills,
-there are no copies and the check passes.
+canonical file and any skill-local copy, and CI enforces it.
 
 ## Add, edit, or remove a skill
 
@@ -252,9 +245,9 @@ validation dependencies are exact-pinned in `requirements-ci.txt`.
 
 | Skill | Purpose | Origin | Ownership |
 | --- | --- | --- | --- |
-| _none_ | The active catalog is empty; add a row when adding a skill | — | — |
+| [t3-connect-environment-audit](skills/t3-connect-environment-audit/SKILL.md) | Identify duplicate or stale T3 Connect registrations before cleanup | Original | First-party |
 
-Catalog counts: 0 copied, 0 adapted, 0 original, 0 total.
+Catalog counts: 0 copied, 0 adapted, 1 original, 1 total.
 
 Historical catalog tables and per-skill provenance remain in Git history and in
 `THIRD_PARTY_NOTICES.md`; they are not active catalog entries.

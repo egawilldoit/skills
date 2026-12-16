@@ -26,11 +26,17 @@ SKILLS_DIR = REPO_ROOT / "skills"
 
 # name -> (display_name, short_description, default_prompt)
 #
-# The active catalog is empty. Add an entry when adding a skill, then run
+# Add an entry when adding a skill, then run
 # `python3 scripts/sync_openai_yaml.py` to generate agents/openai.yaml. The
 # --check gate still fails if a catalog skill has no curated entry or if
 # generated metadata is stale; an empty table with an empty catalog is valid.
-METADATA: dict[str, tuple[str, str, str]] = {}
+METADATA: dict[str, tuple[str, str, str]] = {
+    "t3-connect-environment-audit": (
+        "T3 Connect Environment Audit",
+        "Identify stale or duplicate T3 Connect links",
+        "Use $t3-connect-environment-audit to identify which T3 Connect registration is safe to keep before considering cleanup.",
+    ),
+}
 
 MIN_SHORT = 25
 MAX_SHORT = 64
